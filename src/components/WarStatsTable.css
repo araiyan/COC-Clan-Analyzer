@@ -1,0 +1,180 @@
+.war-stats-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.war-stats-container h2 {
+  color: #ebe3e3;
+  margin-bottom: 10px;
+}
+
+.war-state {
+  color: #cecccc;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.war-state strong {
+  color: #4CAF50;
+  text-transform: capitalize;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.war-stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgb(26, 25, 25);
+  font-size: 14px;
+}
+
+.war-stats-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.war-stats-table th {
+  padding: 12px 8px;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.war-stats-table tbody tr {
+  border-bottom: 1px solid #807b7b;
+  transition: background-color 0.2s;
+}
+
+.war-stats-table tbody tr:hover {
+  background-color: #81996d;
+}
+
+.war-stats-table tbody tr.missing-attacks {
+  background-color: #3b2323;
+}
+
+.war-stats-table tbody tr.missing-attacks:hover {
+  background-color: #494744;
+}
+
+.war-stats-table td {
+  padding: 10px 8px;
+}
+
+/* Column specific styling */
+.rank-cell {
+  font-weight: bold;
+  color: #667eea;
+  text-align: center;
+  width: 50px;
+}
+
+.name-cell {
+  font-weight: 500;
+  color: #d1d0d0;
+  white-space: nowrap;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.th-cell, .pos-cell {
+  text-align: center;
+  color: #666;
+  font-weight: 500;
+}
+
+.attack-cell {
+  min-width: 150px;
+}
+
+.attack-cell .stars {
+  display: inline-block;
+  font-size: 16px;
+  margin-right: 5px;
+  min-width: 45px;
+}
+
+.attack-cell .destruction {
+  display: inline-block;
+  color: #666;
+  font-size: 12px;
+  margin-right: 5px;
+  min-width: 40px;
+}
+
+.attack-cell .defender-pos {
+  display: inline-block;
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.attack-cell .no-attack {
+  color: #999;
+  font-size: 18px;
+}
+
+.total-stars-cell {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #FF9800;
+}
+
+.missed-cell {
+  text-align: center;
+  font-size: 16px;
+}
+
+.missed-indicator {
+  background: #f44336;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.best-three-star-cell {
+  text-align: center;
+}
+
+.three-star-badge {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 12px;
+  display: inline-block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .war-stats-table {
+    font-size: 12px;
+  }
+
+  .war-stats-table th,
+  .war-stats-table td {
+    padding: 8px 4px;
+  }
+
+  .attack-cell {
+    min-width: 120px;
+  }
+
+  .name-cell {
+    max-width: 100px;
+  }
+}
