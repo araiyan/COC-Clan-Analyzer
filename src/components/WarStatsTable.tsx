@@ -101,10 +101,40 @@ export function WarStatsTable({ warData }: { warData: ClanWarData }) {
     });
   }, [warData]);
 
+  const exportToTextFile = () => {
+    const rankings = memberStats.map((member, index) => {
+      const rank = `#${index + 1}`;
+      const best3Star = member.best3StarPosition !== null 
+        ? member.best3StarPosition.toString()
+        : 'none';
+      return `${rank} ${member.name} - ${best3Star}`;
+    });
+
+    const textContent = rankings.join(', ');
+
+    // Create blob and download
+    const blob = new Blob([textContent], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `war-performance-${warData.clan.name.replace(/\s+/g, '-')}-${new Date().toISOString().split('T')[0]}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="war-stats-container">
-      <h2>War Performance Leaderboard</h2>
-      <p className="war-state">War State: <strong>{warData.state}</strong></p>
+      <div className="header-section">
+        <div>
+          <h2>War Performance Leaderboard</h2>
+          <p className="war-state">War State: <strong>{warData.state}</strong></p>
+        </div>
+        <button className="export-button" onClick={exportToTextFile}>
+          📄 Export to Text File
+        </button>
+      </div>
       
       <div className="table-wrapper">
         <table className="war-stats-table">
